@@ -1,8 +1,8 @@
-# Juno PM
+# Juno PM by Laura Davis
 
 > _(one-line pitch: what Juno does, for whom, in one sentence)_
 
-_Your name · cohort · date_
+_Laura Davis · cohort · date_
 
 This repo is my final project for the **AI Product Management Certification**. Each module's artifact lives in its own folder.
 
