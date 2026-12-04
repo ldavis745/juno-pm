@@ -13,3 +13,4 @@ _____
 _The one flow this prototype proves._
 
 
+<img width="1600" height="1200" alt="JUNO_DAILY_REVIEW" src="https://github.com/user-attachments/assets/b97725eb-118f-484f-8a45-8310da4504fa" />
