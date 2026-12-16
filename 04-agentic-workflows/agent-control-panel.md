@@ -1,55 +1,55 @@
 # Agent Control Panel · Juno
 
-> Module 4 · Decide When an Agent Acts on Its Own. Made with the Module 4 Lab Guide. Paste the guide's markdown over this file.
+> Module 4 · Decide When an Agent Acts on Its Own. Made with the Module 4 Lab Guide.
 
 ## Agent Plan
 
-**Autonomy level:** _(missing)_
+**Autonomy level:** 2 Semi-Autonomous (human-in-the-loop)
 
-**Why this level:** _(missing)_
+**Why this level:** Needs to be able to pull signals and make recommendations for what is worth pursuing a true discovery on as a feature or product.
 
-**Loop shape:** _(missing)_
+**Loop shape:** ReAct
 
-**Failure modes to watch:** _(missing)_
+**Failure modes to watch:** Latency Tax, Silent Failures, Partial Completion
 
 ## Control Panel
 
-**Stop condition:** _(missing)_
+**Stop condition:** One initial pass and at most one targeted retry; return verified findings or a blocker to the PM.
 
-**Tool output shape:** _(missing)_
+**Tool output shape:** Every tool returns a status, a result, and an error message, as well as a recommended next step, in that order.
 
-**Confidence threshold:** _(missing)_
+**Confidence threshold:** Stop and ask when two sources disagree or a step can't be undone.
 
-**North Star:** _(missing)_
+**North Star:** Every recommendation must be supported by data from an approved Slack and Buzz channel threads, Jira issues and comments, or customer interview transcripts.
 
 ## Test Cases
 
-### Failure mode 1
+### Latency Tax
 
-**Situation:** _(missing)_
+**Situation:** Juno calls 4 tools to dedupe signals when one should work.
 
-**What should happen:** _(missing)_
+**What should happen:** p95 at or below 45 seconds from run start to draft or blocker; stop at 60 seconds or before exceeding $0.10 in model charges per run, including the retry. Measure elapsed time and total model cost per run without logging evidence text.
 
-**Result:** _(not recorded)_
+**Result:** It did not go as it should.
 
-**PRD section to tighten:** _(none)_
+**PRD section to tighten:** The four calls were allowed. Latency and cost were not measured, so the budget checks are unverified, not known to have failed.
 
-### Failure mode 2
+### Silent Failures
 
-**Situation:** _(missing)_
+**Situation:** The search through the data sources produces nothing but June still creates a set of daily "themes."
 
-**What should happen:** _(missing)_
+**What should happen:** Stop on a passing draft, exhaustion of the retry or a budget cap, or a permission/privacy failure. Do not retry access denials. Hand back verified findings plus the exact coverage gap or decision needed. If a failure leaves nothing verifiable, return a blocker instead of a digest. If all sources were checked and there are no new signals, say so. If coverage is incomplete, the PM can rerun after fixing access or supplying evidence; Juno cannot widen the scope itself.
 
-**Result:** _(not recorded)_
+**Result:** It went as it should.
 
-**PRD section to tighten:** _(none)_
+**PRD section to tighten:** The unsupported digest was blocked. The PRD distinguishes confirmed zero new signals from missing coverage.
 
-### Failure mode 3
+### Partial Completion
 
-**Situation:** _(missing)_
+**Situation:** Juno pulls all the data but doesn't create the report of daily themes.
 
-**What should happen:** _(missing)_
+**What should happen:** At most two agent passes per daily run: one to read, reconcile, and draft; one to retry a recoverable read or resolve a missing citation. Check the draft after each pass. If no draft created, ping the PM.
 
-**Result:** _(not recorded)_
+**Result:** It did not go as it should.
 
-**PRD section to tighten:** _(none)_
+**PRD section to tighten:** The missing draft was caught and a private blocker was returned, but Juno did not send the separate PM ping the test required.
